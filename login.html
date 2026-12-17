@@ -230,63 +230,7 @@ Don't have an account?
 </div>
 
 </div>
-<script>
 
-// Show / Hide Password
-
-const password=document.getElementById("password");
-const showBtn=document.getElementById("showPassword");
-
-showBtn.onclick=function(){
-
-if(password.type==="password"){
-
-password.type="text";
-showBtn.innerHTML="Hide";
-
-}
-else{
-
-password.type="password";
-showBtn.innerHTML="Show";
-
-}
-
-};
-
-// Login
-
-document.getElementById("loginBtn").onclick = function () {
-    const username = document.getElementById("username").value.trim();
-    const passwordValue = document.getElementById("password").value;
-
-    if (!username || !passwordValue) {
-        alert("Please enter Username and Password");
-        return;
-    }
-
-    // Registered account तपासण्यासाठी
-    const savedUser = JSON.parse(
-        localStorage.getItem("greenMarketUser") || "null"
-    );
-
-    if (
-        !savedUser ||
-        (username.toLowerCase() !== savedUser.email.toLowerCase() &&
-         username.toLowerCase() !== savedUser.name.toLowerCase()) ||
-        passwordValue !== savedUser.password
-    ) {
-        alert("❌ Invalid username or password!");
-        return;
-    }
-
-    localStorage.setItem("userName", savedUser.name);
-
-    alert("✅ Login Successful! Welcome " + savedUser.name);
-    window.location.href = "index.html";
-};
-
-</script>
 <script src="login.js"></script>
 <!-- ================= CHATBOT ================= -->
 
